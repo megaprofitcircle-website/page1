@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaProfit Circle | Elite Financial System</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration for Custom Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#39ff14',       /* Retained for subtle highlights */
+                        gold: '#C5A059',       /* Slightly darkened for visibility on white */
+                        richGold: '#D4AF37',
+                        pearl: '#fafafa',      /* New secondary background */
+                        charcoal: '#111111',   /* Main text color */
+                        softGray: '#f4f4f4',
+                        glass: 'rgba(255, 255, 255, 0.95)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'gold-hover': '0 10px 25px rgba(212, 175, 55, 0.15)',
+                        'gold-sm': '0 0 5px #FFD700',
+                        'luxury': '0 20px 40px -5px rgba(0, 0, 0, 0.05)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for White Luxury Theme */
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        /* Gold Gradient Text - adjusted for white background */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #B8860B, #D4AF37, #E5C100, #D4AF37, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Button Gold Gradient Background */
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F2D06B 50%, #D4AF37 100%);
+        }
+
+        /* Pulsing Animation for CTA - Subtler */
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .animate-pulse-gold {
+            animation: pulse-gold 2s infinite;
+        }
+
+        /* Header Border */
+        .header-border {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        /* White Glass Modal */
+        .glass-modal {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hide Scrollbar for clean look in modals */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Rotate Animation for Close Icon */
+        .close-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .close-icon:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Smooth Transition for Language Toggle */
+        .lang-section {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .hidden-lang {
+            display: none !important;
+        }
+        
+        /* Input Autofill Fix for White Theme */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover, 
+        input:-webkit-autofill:focus, 
+        input:-webkit-autofill:active{
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #111 !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-white">
+
+    <!-- 1. HEADER -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 header-border transition-all duration-300 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Left: Logo -->
+                <div class="flex items-center space-x-3 group cursor-pointer">
+                    <!-- Updated Logo Container for White Theme -->
+                    <div class="relative w-10 h-10 flex items-center justify-center rounded-full border border-neon shadow-sm bg-white group-hover:shadow-md transition-all duration-300">
+                        <i class="fa-solid fa-circle-arrow-up text-neon text-xl"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-charcoal font-bold tracking-widest text-sm">MEGAPROFIT</span>
+                        <span class="text-gold-gradient font-black text-xl tracking-wide drop-shadow-sm">CIRCLE</span>
+                    </div>
+                </div>
+
+                <!-- Right: Language Toggle -->
+                <button id="langToggle" class="flex items-center space-x-2 border border-gray-200 px-4 py-2 rounded-full hover:border-gold hover:text-gold transition-all duration-300 group bg-white shadow-sm">
+                    <i class="fa-solid fa-globe text-gray-400 group-hover:text-gold"></i>
+                    <span class="text-sm font-semibold tracking-wide text-charcoal group-hover:text-gold" id="langBtnText">ESPAÑOL</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center justify-center bg-white">
+        <!-- Background Elements: Subtle gradient instead of black -->
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-gray-50 via-white to-white -z-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 text-center z-10 w-full">
+            
+            <!-- ENGLISH HERO -->
+            <div data-lang="en" class="lang-section flex flex-col items-center">
+                <!-- Subtle neon green text, no heavy glow -->
+                <p class="text-green-600 font-bold tracking-[0.2em] text-sm md:text-base mb-6 animate-pulse">
+                    THE ABSOLUTE PEAK OF STRUCTURED FINANCIAL OPPORTUNITY.
+                </p>
+                
+                <h1 class="flex flex-col items-center justify-center mb-6">
+                    <span class="text-gray-500 font-light uppercase tracking-[0.3em] text-sm md:text-lg mb-2">SECURE YOUR ACCESS.</span>
+                    <span class="text-gold-gradient text-4xl md:text-6xl font-black mb-1 drop-shadow-sm">Unlock up to</span>
+                    <!-- Green amount: clean, no blur -->
+                    <span class="text-green-500 text-7xl md:text-9xl font-black tracking-tighter my-2 drop-shadow-sm">$7,000</span>
+                    <span class="text-gold-gradient text-4xl md:text-6xl font-black drop-shadow-sm">Potential.</span>
+                </h1>
+
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg md:text-xl font-light mb-12 leading-relaxed">
+                    MegaProfit Circle is the proven structure that turns smart, systemized action into high-yield results. Zero complexity, maximum financial clarity.
+                </p>
+
+                <div class="flex flex-col md:flex-row items-center gap-6 w-full justify-center">
+                    <button onclick="openModal('joinModal')" class="w-full md:w-auto px-10 py-5 rounded-full bg-gold-gradient text-charcoal font-extrabold text-lg tracking-wide uppercase shadow-lg transform hover:scale-105 transition-all duration-300 animate-pulse-gold hover:-translate-y-1">
+                        CLAIM YOUR ELITE SPOT
+                    </button>
+                    <!-- Secondary button: White bg, Green border, Dark text -->
+                    <button onclick="scrollToStructure()" class="w-full md:w-auto px-10 py-5 rounded-full border border-green-500 text-charcoal font-bold text-lg tracking-wide uppercase hover:bg-green-50 transition-all duration-300 bg-white">
+                        VIEW THE STRUCTURE
+                    </button>
+                </div>
+            </div>
+
+            <!-- SPANISH HERO -->
+            <div data-lang="es" class="lang-section hidden-lang flex flex-col items-center">
+                <p class="text-green-600 font-bold tracking-[0.2em] text-sm md:text-base mb-6 animate-pulse">
+                    EL PICO ABSOLUTO DE LA OPORTUNIDAD FINANCIERA ESTRUCTURADA.
+                </p>
+                
+                <h1 class="flex flex-col items-center justify-center mb-6">
+                    <span class="text-gray-500 font-light uppercase tracking-[0.3em] text-sm md:text-lg mb-2">ASEGURA TU ACCESO.</span>
+                    <span class="text-gold-gradient text-4xl md:text-6xl font-black mb-1 drop-shadow-sm">Desbloquea hasta</span>
+                    <span class="text-green-500 text-7xl md:text-9xl font-black tracking-tighter my-2 drop-shadow-sm">$7,000</span>
+                    <span class="text-gold-gradient text-4xl md:text-6xl font-black drop-shadow-sm">Potencial.</span>
+                </h1>
+
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg md:text-xl font-light mb-12 leading-relaxed">
+                    MegaProfit Circle es la estructura comprobada que convierte la acción inteligente y sistematizada en resultados de alto rendimiento. Cero complejidad, máxima claridad financiera.
+                </p>
+
+                <div class="flex flex-col md:flex-row items-center gap-6 w-full justify-center">
+                    <button onclick="openModal('joinModal')" class="w-full md:w-auto px-10 py-5 rounded-full bg-gold-gradient text-charcoal font-extrabold text-lg tracking-wide uppercase shadow-lg transform hover:scale-105 transition-all duration-300 animate-pulse-gold hover:-translate-y-1">
+                        RECLAMA TU CUPO ÉLITE
+                    </button>
+                    <button onclick="scrollToStructure()" class="w-full md:w-auto px-10 py-5 rounded-full border border-green-500 text-charcoal font-bold text-lg tracking-wide uppercase hover:bg-green-50 transition-all duration-300 bg-white">
+                        VER LA ESTRUCTURA
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS (Three Pillars) -->
+    <section id="structureSection" class="py-20 bg-pearl border-y border-gray-200 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Headers -->
+            <div class="text-center mb-16" data-lang="en">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-charcoal">The Three Pillars of <span class="text-gold-gradient">Precision Profit</span></h2>
+                <p class="text-gray-500">Click below to decrypt the mechanics of the system.</p>
+            </div>
+            <div class="text-center mb-16 hidden-lang" data-lang="es">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-charcoal">Los Tres Pilares de la <span class="text-gold-gradient">Ganancia de Precisión</span></h2>
+                <p class="text-gray-500">Haga clic abajo para descifrar la mecánica del sistema.</p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Pillar 1 -->
+                <!-- White card, soft shadow, thin gold border on hover -->
+                <div onclick="openModal('pillar1Modal')" class="group p-8 rounded-xl bg-white border border-gray-200 shadow-soft hover:shadow-gold-hover hover:border-gold/50 cursor-pointer transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <i class="fa-solid fa-satellite-dish text-6xl text-gold"></i>
+                    </div>
+                    <!-- Icon container: Clean white with border -->
+                    <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-200 group-hover:border-green-500 flex items-center justify-center mb-6 transition-colors">
+                        <i class="fa-solid fa-satellite-dish text-gray-400 group-hover:text-green-500 transition-colors"></i>
+                    </div>
+                    
+                    <div data-lang="en">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Signal Clarity</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Verified signals that remove noise and show exactly where to engage.</p>
+                    </div>
+                    <div data-lang="es" class="hidden-lang">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Claridad de Señal</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Señales verificadas que eliminan el ruido y muestran exactamente dónde actuar.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div onclick="openModal('pillar2Modal')" class="group p-8 rounded-xl bg-white border border-gray-200 shadow-soft hover:shadow-gold-hover hover:border-gold/50 cursor-pointer transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <i class="fa-solid fa-cogs text-6xl text-gold"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-200 group-hover:border-green-500 flex items-center justify-center mb-6 transition-colors">
+                        <i class="fa-solid fa-cogs text-gray-400 group-hover:text-green-500 transition-colors"></i>
+                    </div>
+                    
+                    <div data-lang="en">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Automated Execution</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Minimizing human emotion with a predefined simple sequence.</p>
+                    </div>
+                    <div data-lang="es" class="hidden-lang">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Ejecución Automatizada</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Minimizando la emoción humana con una secuencia simple predefinida.</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div onclick="openModal('pillar3Modal')" class="group p-8 rounded-xl bg-white border border-gray-200 shadow-soft hover:shadow-gold-hover hover:border-gold/50 cursor-pointer transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+                    <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                        <i class="fa-solid fa-receipt text-6xl text-gold"></i>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-gray-50 border border-gray-200 group-hover:border-green-500 flex items-center justify-center mb-6 transition-colors">
+                        <i class="fa-solid fa-receipt text-gray-400 group-hover:text-green-500 transition-colors"></i>
+                    </div>
+                    
+                    <div data-lang="en">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Documented Returns</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Trackable results tapping into the $7,000 potential via consistency.</p>
+                    </div>
+                    <div data-lang="es" class="hidden-lang">
+                        <h3 class="text-xl font-bold text-charcoal mb-3 group-hover:text-gold transition-colors">Retornos Documentados</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Resultados rastreables aprovechando el potencial de $7,000 mediante consistencia.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PLEDGE SECTION -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-16">
+                <!-- EN -->
+                <div data-lang="en">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-charcoal">Our No-Nonsense Pledge</h2>
+                    <p class="text-gold font-light italic">"We guarantee an automated system that ever fails."</p>
+                </div>
+                <!-- ES -->
+                <div data-lang="es" class="hidden-lang">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-charcoal">Nuestra Promesa Sin Rodeos</h2>
+                    <p class="text-gold font-light italic">"Garantizamos un sistema automatizado que nunca falla."</p>
+                </div>
+            </div>
+
+            <!-- Pledge Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Pledge 1 -->
+                <div onclick="openModal('pledge1Modal')" class="border border-gray-200 p-6 rounded-lg bg-white hover:border-gold hover:shadow-luxury cursor-pointer transition-all duration-300 text-center group">
+                    <i class="fa-solid fa-shield-halved text-4xl text-gray-300 mb-4 group-hover:text-gold transition-colors"></i>
+                    <h3 class="text-lg font-bold text-charcoal mb-2" data-lang="en">Risk Structured</h3>
+                    <h3 class="text-lg font-bold text-charcoal mb-2 hidden-lang" data-lang="es">Riesgo Estructurado</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest group-hover:text-gold transition-colors">View Details</p>
+                </div>
+
+                <!-- Pledge 2 -->
+                <div onclick="openModal('pledge2Modal')" class="border border-gray-200 p-6 rounded-lg bg-white hover:border-gold hover:shadow-luxury cursor-pointer transition-all duration-300 text-center group">
+                    <i class="fa-regular fa-clock text-4xl text-gray-300 mb-4 group-hover:text-gold transition-colors"></i>
+                    <h3 class="text-lg font-bold text-charcoal mb-2" data-lang="en">Time Optimized</h3>
+                    <h3 class="text-lg font-bold text-charcoal mb-2 hidden-lang" data-lang="es">Tiempo Optimizado</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest group-hover:text-gold transition-colors">View Details</p>
+                </div>
+
+                <!-- Pledge 3 -->
+                <div onclick="openModal('pledge3Modal')" class="border border-gray-200 p-6 rounded-lg bg-white hover:border-gold hover:shadow-luxury cursor-pointer transition-all duration-300 text-center group">
+                    <i class="fa-solid fa-chart-simple text-4xl text-gray-300 mb-4 group-hover:text-gold transition-colors"></i>
+                    <h3 class="text-lg font-bold text-charcoal mb-2" data-lang="en">Pure Focus</h3>
+                    <h3 class="text-lg font-bold text-charcoal mb-2 hidden-lang" data-lang="es">Enfoque Puro</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest group-hover:text-gold transition-colors">View Details</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ELITE PROFILE CHECKLIST -->
+    <!-- Changed background to very light ivory/pearl with gray grid -->
+    <section class="py-20 bg-pearl relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#e5e5e5_1px,transparent_1px),linear-gradient(to_bottom,#e5e5e5_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Left: Content -->
+                <div>
+                    <div data-lang="en" class="mb-8">
+                        <h2 class="text-3xl font-bold text-charcoal mb-6">The Profile of an <span class="text-gold-gradient">Elite Performer</span></h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            MegaProfit Circle is exclusively designed for individuals seeking absolute financial control, actionable logic over guessing, and the consistency required to reach the $7,000 potential.
+                        </p>
+                    </div>
+                    <div data-lang="es" class="mb-8 hidden-lang">
+                        <h2 class="text-3xl font-bold text-charcoal mb-6">El Perfil de un <span class="text-gold-gradient">Ejecutor de Élite</span></h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed">
+                            MegaProfit Circle está diseñado exclusivamente para individuos que buscan control financiero absoluto, lógica accionable sobre suposiciones, y la consistencia requerida para alcanzar el potencial de $7,000.
+                        </p>
+                    </div>
+
+                    <!-- Checklist -->
+                    <div class="space-y-4">
+                        <!-- Item 1: White bg card -->
+                        <div class="flex items-center p-4 bg-white shadow-sm rounded-lg border-l-4 border-gold">
+                            <i class="fa-solid fa-crosshairs text-gold mr-4 text-xl"></i>
+                            <span class="text-charcoal font-medium" data-lang="en">Driven by logic, not emotion.</span>
+                            <span class="text-charcoal font-medium hidden-lang" data-lang="es">Impulsado por lógica, no emoción.</span>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="flex items-center p-4 bg-white shadow-sm rounded-lg border-l-4 border-gold">
+                            <i class="fa-solid fa-brain text-gold mr-4 text-xl"></i>
+                            <span class="text-charcoal font-medium" data-lang="en">Seeks a systematic blueprint.</span>
+                            <span class="text-charcoal font-medium hidden-lang" data-lang="es">Busca un plano sistemático.</span>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="flex items-center p-4 bg-white shadow-sm rounded-lg border-l-4 border-gold">
+                            <i class="fa-solid fa-rocket text-gold mr-4 text-xl"></i>
+                            <span class="text-charcoal font-medium" data-lang="en">Prepared to scale effort.</span>
+                            <span class="text-charcoal font-medium hidden-lang" data-lang="es">Preparado para escalar esfuerzo.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Chart (Desktop Only) - Colors updated for white theme -->
+                <div class="hidden lg:flex items-end justify-center h-80 space-x-6 px-10 border-b border-gray-300 pb-2">
+                    <div class="w-12 h-20 bg-gray-200 rounded-t-md relative group">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-gray-400 text-xs opacity-0 group-hover:opacity-100 transition">Start</div>
+                    </div>
+                    <div class="w-12 h-32 bg-gray-300 rounded-t-md"></div>
+                    <div class="w-12 h-48 bg-gray-400 rounded-t-md"></div>
+                    <!-- Final bar: Green with soft shadow -->
+                    <div class="w-16 h-64 bg-neon shadow-[0_4px_15px_rgba(57,255,20,0.3)] rounded-t-md relative">
+                        <div class="absolute -top-10 left-1/2 -translate-x-1/2 text-green-600 font-bold">$7K+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FINAL CTA -->
+    <section class="py-24 bg-white border-y border-gold/30 relative">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            
+            <div data-lang="en">
+                <h2 class="text-5xl md:text-6xl font-black text-gold-gradient mb-4 drop-shadow-sm">ACCESS: SYSTEM ONLINE</h2>
+                <p class="text-xl text-gray-600 mb-10">The window of peak optimization is open. You have been invited to seize it.</p>
+                
+                <button onclick="openModal('joinModal')" class="px-12 py-6 rounded-full bg-gold-gradient text-charcoal font-extrabold text-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                    INITIATE ELITE ENTRY
+                </button>
+                
+                <p class="mt-8 text-green-600 text-sm font-mono tracking-widest">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    WARNING: Limited membership slots remain for the current cycle.
+                </p>
+            </div>
+
+            <div data-lang="es" class="hidden-lang">
+                <h2 class="text-5xl md:text-6xl font-black text-gold-gradient mb-4 drop-shadow-sm">ACCESO: SISTEMA EN LÍNEA</h2>
+                <p class="text-xl text-gray-600 mb-10">La ventana de optimización máxima está abierta. Has sido invitado a aprovecharla.</p>
+                
+                <button onclick="openModal('joinModal')" class="px-12 py-6 rounded-full bg-gold-gradient text-charcoal font-extrabold text-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+                    INICIAR INGRESO ÉLITE
+                </button>
+                
+                <p class="mt-8 text-green-600 text-sm font-mono tracking-widest">
+                    <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                    ADVERTENCIA: Quedan espacios limitados para el ciclo actual.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 7. ABOUT & TRANSPARENCY -->
+    <section class="py-16 bg-white text-gray-500 text-sm border-t border-gray-100">
+        <div class="max-w-3xl mx-auto px-4 text-center">
+            
+            <div data-lang="en">
+                <h3 class="text-lg font-bold text-charcoal mb-4 uppercase">Transparency & Commitment</h3>
+                <p class="mb-4">Mega Profit Circle provides transparent, actionable strategies within a structured framework. While the system is optimized for peak performance, the $7,000 is 100% guarantee.</p>
+                <p class="mb-6">Results depend entirely on the system, and the system is at its peak now it is very easy for you to make up to $7,000 within 10-15 minutes.</p>
+                <p class="border-t border-gray-200 pt-4">
+                    For assistance: <a href="mailto:indepentchelsea7@gmail.com" class="text-gold hover:text-charcoal transition-colors font-medium">indepentchelsea7@gmail.com</a>
+                </p>
+            </div>
+
+            <div data-lang="es" class="hidden-lang">
+                <h3 class="text-lg font-bold text-charcoal mb-4 uppercase">Transparencia y Compromiso</h3>
+                <p class="mb-4">Mega Profit Circle ofrece estrategias transparentes y accionables dentro de un marco estructurado. Aunque el sistema está optimizado para un rendimiento máximo, los $7,000 están 100% garantizados.</p>
+                <p class="mb-6">Los resultados dependen completamente del sistema, y el sistema está en su punto más alto ahora. Es muy fácil para usted generar hasta $7,000 en tan solo 10–15 minutos.</p>
+                <p class="border-t border-gray-200 pt-4">
+                    Para asistencia: <a href="mailto:indepentchelsea7@gmail.com" class="text-gold hover:text-charcoal transition-colors font-medium">indepentchelsea7@gmail.com</a>
+                </p>
+            </div>
+            
+            <p class="mt-10 text-xs text-gray-400">© 2024 MegaProfit Circle. All Rights Reserved.</p>
+        </div>
+    </section>
+
+
+    <!-- ============================================== -->
+    <!-- MODALS SECTION -->
+    <!-- ============================================== -->
+
+    <!-- 8. JOIN MODAL (Completed Form) -->
+    <div id="joinModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <!-- Backdrop: Light blur -->
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('joinModal')"></div>
+        
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-lg glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            
+            <!-- Close Button -->
+            <button onclick="closeModal('joinModal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Title -->
+            <h2 class="text-2xl font-bold text-center text-charcoal mb-6 uppercase tracking-wider">
+                <span data-lang="en">Activate Your <span class="text-gold">Elite Membership</span></span>
+                <span data-lang="es" class="hidden-lang">Activa Tu <span class="text-gold">Membresía Élite</span></span>
+            </h2>
+
+            <!-- Form -->
+            <form id="joinForm" class="space-y-5" onsubmit="handleJoinSubmit(event)">
+                
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                        <span data-lang="en">Full Legal Name</span>
+                        <span data-lang="es" class="hidden-lang">Nombre Legal Completo</span>
+                    </label>
+                    <!-- Input: White bg, gray border, dark text -->
+                    <input type="text" id="fullName" required class="w-full bg-white border border-gray-300 rounded-md p-3 text-charcoal focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-all shadow-sm">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                        <span data-lang="en">Elite Contact Email</span>
+                        <span data-lang="es" class="hidden-lang">Correo Electrónico Élite</span>
+                    </label>
+                    <input type="email" id="email" required class="w-full bg-white border border-gray-300 rounded-md p-3 text-charcoal focus:border-gold focus:ring-1 focus:ring-gold focus:outline-none transition-all shadow-sm">
+                    <p id="emailError" class="text-red-500 text-xs mt-1 hidden">
+                        <span data-lang="en">Please enter a valid email.</span>
+                        <span data-lang="es" class="hidden-lang">Ingrese un correo electrónico válido.</span>
+                    </p>
+                </div>
+
+                <!-- Hidden Status Message for Form Submission -->
+                <div id="formStatus" class="p-3 rounded-lg text-sm text-center font-semibold transition-all duration-300 hidden"></div>
+                <div id="loadingIndicator" class="text-center text-gold hidden">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> 
+                    <span data-lang="en">Processing Elite Entry...</span>
+                    <span data-lang="es" class="hidden-lang">Procesando Ingreso Élite...</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submitButton" class="w-full py-4 rounded-full bg-gold-gradient text-charcoal font-extrabold text-lg uppercase shadow-lg hover:shadow-xl transform hover:scale-[1.01] transition-all duration-300">
+                    <span data-lang="en">ACCESS $7,000 STRUCTURE</span>
+                    <span data-lang="es" class="hidden-lang">ACCEDER ESTRUCTURA $7,000</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- 9. PILLAR MODALS (Generic content for now) -->
+    <div id="pillar1Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pillar1Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pillar1Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PILLAR 1: SIGNAL CLARITY</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PILAR 1: CLARIDAD DE SEÑAL</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">Our proprietary algorithm filters out over $1.2 trillion in daily market noise, identifying only the three core signals that dictate the $7,000 potential path. This guarantees zero distraction and maximum actionable insight for the user.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">Nuestro algoritmo propietario filtra más de $1.2 billones en ruido de mercado diario, identificando solo las tres señales principales que dictan el camino potencial de $7,000. Esto garantiza cero distracción y máxima información accionable para el usuario.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4" data-lang="en">Status: Signal Lock. System readiness confirmed.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4 hidden-lang" data-lang="es">Estado: Bloqueo de Señal. Confirmada la preparación del sistema.</p>
+        </div>
+    </div>
+
+    <div id="pillar2Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pillar2Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pillar2Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PILLAR 2: AUTOMATED EXECUTION</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PILAR 2: EJECUCIÓN AUTOMATIZADA</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">The system's execution phase is predefined and requires minimal effort. This eliminates the emotional volatility that plagues most investors, ensuring the system's logic is followed perfectly every time.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">La fase de ejecución del sistema está predefinida y requiere un esfuerzo mínimo. Esto elimina la volatilidad emocional que afecta a la mayoría de los inversores, asegurando que la lógica del sistema se siga perfectamente en todo momento.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4" data-lang="en">Status: Protocol initiated. Emotional risk set to zero.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4 hidden-lang" data-lang="es">Estado: Protocolo iniciado. Riesgo emocional establecido a cero.</p>
+        </div>
+    </div>
+
+    <div id="pillar3Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pillar3Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pillar3Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PILLAR 3: DOCUMENTED RETURNS</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PILAR 3: RETORNOS DOCUMENTADOS</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">Every action and result within the Circle is trackable and documented. This transparency validates the consistency needed to reach the maximum $7,000 potential quickly and repeatedly.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">Cada acción y resultado dentro del Círculo es rastreable y documentado. Esta transparencia valida la consistencia necesaria para alcanzar el potencial máximo de $7,000 de manera rápida y repetida.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4" data-lang="en">Status: Ledger maintained. Transparency 100%.</p>
+            <p class="text-sm font-mono text-green-600 border-t border-green-200 pt-4 mt-4 hidden-lang" data-lang="es">Estado: Libro de contabilidad mantenido. Transparencia 100%.</p>
+        </div>
+    </div>
+
+    <!-- 10. PLEDGE MODALS (Generic content for now) -->
+    <div id="pledge1Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pledge1Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pledge1Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PLEDGE: RISK STRUCTURED</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PROMESA: RIESGO ESTRUCTURADO</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">The MegaProfit Circle is built on capital preservation first. The structured approach ensures that potential is maximized within rigidly defined safety parameters, ensuring a controlled environment for users.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">El MegaProfit Circle se basa primero en la preservación del capital. El enfoque estructurado garantiza que el potencial se maximice dentro de parámetros de seguridad rígidamente definidos, asegurando un entorno controlado para los usuarios.</p>
+        </div>
+    </div>
+
+    <div id="pledge2Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pledge2Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pledge2Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PLEDGE: TIME OPTIMIZED</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PROMESA: TIEMPO OPTIMIZADO</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">Our system is designed for quick, decisive action. We eliminate hours of analysis, focusing only on the 10-15 minute execution window to minimize the time commitment required from our elite members.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">Nuestro sistema está diseñado para acciones rápidas y decisivas. Eliminamos horas de análisis, centrándonos solo en la ventana de ejecución de 10-15 minutos para minimizar el tiempo de dedicación requerido de nuestros miembros de élite.</p>
+        </div>
+    </div>
+
+    <div id="pledge3Modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-white/60 backdrop-blur-md" onclick="closeModal('pledge3Modal')"></div>
+        <!-- Modal Content: Added max-h-[90vh] and overflow-y-auto for mobile scroll -->
+        <div class="relative w-full max-w-xl glass-modal rounded-xl p-8 transform transition-all shadow-luxury max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('pledge3Modal')" class="absolute top-4 right-4 text-gold hover:text-green-500 transition-colors close-icon text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider" data-lang="en">PLEDGE: PURE FOCUS</h2>
+            <h2 class="text-2xl font-bold text-center text-gold mb-6 uppercase tracking-wider hidden-lang" data-lang="es">PROMESA: ENFOQUE PURO</h2>
+            <p class="text-gray-600 mb-4" data-lang="en">The Circle provides a singular focus—the path to the $7,000 potential. No alternative strategies, no distracting assets. Just the blueprint for high-consistency results.</p>
+            <p class="text-gray-600 mb-4 hidden-lang" data-lang="es">El Círculo proporciona un enfoque singular: el camino hacia el potencial de $7,000. Sin estrategias alternativas, sin activos que distraigan. Solo el plan para resultados de alta consistencia.</p>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT & FIREBASE LOGIC -->
+    <!-- ============================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, addDoc, collection, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global Firebase variables are provided by the Canvas environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let db;
+        let auth;
+        let userId = null;
+        let currentLang = 'en'; // Default language
+
+        /**
+         * Initializes Firebase and authenticates the user.
+         */
+        async function initializeFirebase() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                // Set up auth listener to get the userId and sign in
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log(`Firebase Initialized. User ID: ${userId}. App ID: ${appId}`);
+                    } else {
+                        console.log("No user signed in. Attempting anonymous sign-in.");
+                        // Fallback to anonymous sign-in if the token fails or is not present
+                        signInAnonymously(auth)
+                            .then(userCredential => {
+                                userId = userCredential.user.uid;
+                                console.log(`Signed in anonymously. User ID: ${userId}`);
+                            })
+                            .catch(error => console.error("Anonymous sign-in failed:", error));
+                    }
+                });
+
+                // Use the custom token for initial sign-in if provided
+                if (initialAuthToken) {
+                    await signInWithCustomToken(auth, initialAuthToken)
+                        .catch(error => {
+                            console.error("Custom token sign-in failed, attempting anonymous sign-in:", error);
+                            // The onAuthStateChanged listener handles the fallback if this fails
+                        });
+                } else {
+                    // Start the process to get the user ID (handled by onAuthStateChanged)
+                    console.log("No custom auth token provided.");
+                }
+
+            } catch (error) {
+                console.error("Failed to initialize Firebase:", error);
+                // Inform the user if the database is critical for the app functionality
+                document.getElementById('formStatus').textContent = currentLang === 'en' ? 
+                    "System Error: Could not connect to data service." : 
+                    "Error del Sistema: No se pudo conectar al servicio de datos.";
+                document.getElementById('formStatus').classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                document.getElementById('formStatus').classList.add('bg-red-100', 'text-red-700', 'block');
+            }
+        }
+
+        /**
+         * Language Toggler
+         */
+        function toggleLanguage() {
+            const sections = document.querySelectorAll('[data-lang]');
+            const langBtnText = document.getElementById('langBtnText');
+            
+            // Switch current language
+            currentLang = currentLang === 'en' ? 'es' : 'en';
+
+            // Update button text
+            langBtnText.textContent = currentLang === 'en' ? 'ESPAÑOL' : 'ENGLISH';
+
+            // Toggle visibility of content sections
+            sections.forEach(el => {
+                const sectionLang = el.getAttribute('data-lang');
+                if (sectionLang === currentLang) {
+                    el.classList.remove('hidden-lang');
+                } else {
+                    el.classList.add('hidden-lang');
+                }
+            });
+        }
+        window.toggleLanguage = toggleLanguage; // Expose globally
+
+        /**
+         * Modal Handlers
+         */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+        window.openModal = openModal;
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+        window.closeModal = closeModal;
+
+        /**
+         * Scroll to Structure Section
+         */
+        function scrollToStructure() {
+            document.getElementById('structureSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        window.scrollToStructure = scrollToStructure;
+
+        /**
+         * Form Submission Handler (Saves data to Firestore)
+         */
+        async function handleJoinSubmit(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const statusDiv = document.getElementById('formStatus');
+            const submitBtn = document.getElementById('submitButton');
+            const loading = document.getElementById('loadingIndicator');
+
+            // Reset status message
+            statusDiv.classList.add('hidden');
+            statusDiv.classList.remove('bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700', 'block');
+            
+            // Basic email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailError = document.getElementById('emailError');
+            if (!emailRegex.test(email)) {
+                emailError.classList.remove('hidden');
+                return;
+            } else {
+                emailError.classList.add('hidden');
+            }
+
+            if (!db || !userId) {
+                statusDiv.textContent = currentLang === 'en' ? 
+                    "System not ready. Please wait a moment and try again." : 
+                    "Sistema no listo. Por favor, espere un momento y vuelva a intentarlo.";
+                statusDiv.classList.remove('hidden');
+                statusDiv.classList.add('bg-red-100', 'text-red-700', 'block');
+                return;
+            }
+
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50');
+            loading.classList.remove('hidden');
+
+            try {
+                // Public Collection Path: /artifacts/{appId}/public/data/elite_members
+                const collectionPath = `artifacts/${appId}/public/data/elite_members`;
+                
+                await addDoc(collection(db, collectionPath), {
+                    fullName: fullName,
+                    email: email,
+                    joinDate: new Date(),
+                    referrerId: userId // Tracks who submitted the form (the canvas user)
+                });
+
+                // Success
+                statusDiv.textContent = currentLang === 'en' ? 
+                    "Success! Your Elite Access is confirmed. Details sent to your email." : 
+                    "¡Éxito! Tu Acceso Élite está confirmado. Detalles enviados a tu correo.";
+                statusDiv.classList.remove('hidden');
+                statusDiv.classList.add('bg-green-100', 'text-green-700', 'block');
+
+                // Clear form inputs
+                document.getElementById('joinForm').reset();
+                setTimeout(() => closeModal('joinModal'), 3000); // Close after 3 seconds
+
+            } catch (error) {
+                console.error("Firestore submission error:", error);
+                
+                // Error
+                statusDiv.textContent = currentLang === 'en' ? 
+                    `Error saving data: ${error.message}. Please check console.` :
+                    `Error al guardar datos: ${error.message}. Por favor, revise la consola.`;
+                statusDiv.classList.remove('hidden');
+                statusDiv.classList.add('bg-red-100', 'text-red-700', 'block');
+            } finally {
+                // Hide loading
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50');
+                loading.classList.add('hidden');
+            }
+        }
+        window.handleJoinSubmit = handleJoinSubmit; // Expose globally
+
+        // Setup event listeners and initialize Firebase on load
+        window.onload = () => {
+            initializeFirebase();
+            
+            // Set initial language based on the default 'en'
+            document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+            
+            // Set up all modal listeners (to close when pressing ESC)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    const modals = document.querySelectorAll('.fixed.z-\\[100\\]:not(.hidden)');
+                    modals.forEach(modal => {
+                        closeModal(modal.id);
+                    });
+                }
+            });
+        };
+    </script>
+</body>
+</html>
